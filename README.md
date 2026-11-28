@@ -91,9 +91,18 @@ choco upgrade oscleaner
 
 ### macOS or Linux (Homebrew)
 
+Install from the OSCleaner tap:
+
 ```bash
-brew tap hebertcisco/homebrew-tap
+brew tap hebertcisco/oscleaner
 brew install oscleaner
+```
+
+To update OSCleaner later:
+
+```bash
+brew update
+brew upgrade oscleaner
 ```
 
 ### Cargo (from crates.io or source)
