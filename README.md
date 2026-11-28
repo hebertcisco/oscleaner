@@ -19,27 +19,30 @@ A cross-platform system cleanup CLI tool written in Rust to free up disk space b
 
 ### Development Artifacts (Cross-Platform)
 
--   **Node.js:** `node_modules` directories.
+-   **Node.js & JS/TS Caches:** `node_modules` directories plus npm, pnpm, Yarn, and Bun global caches.
+-   **Flutter & Dart:** `build/`, `.dart_tool/`, `ios/Pods`, `ios/.symlinks`, platform `ephemeral` dirs, Android/Gradle build dirs, plus `~/.pub-cache` and `~/.dartServer`.
+-   **React Native & Expo:** Android/iOS build outputs (`android/app/build`, `android/.gradle`, `android/app/.cxx`, `ios/Pods`, `ios/build`), `.expo`, `.metro-cache`, `node_modules/.cache`, plus Expo/Metro/Watchman global caches.
+-   **Electron:** `dist/`, `out/`, `release/`, `build/`, `.webpack`, `.vite`, plus Electron and `electron-builder` global caches.
 -   **Docker:** Unused images, containers, volumes, and build cache.
--   **Android:** `android/build` and `**/build/` folders in Android projects.
--   **React Native:** `ios/Pods`, `ios/build` (for iOS) and Android build artifacts.
+-   **Android:** `build`, `.gradle`, `.cxx`, and `.externalNativeBuild` folders in Android projects, plus `.apk` and `.aab` artifacts.
 -   **iOS/Swift:** Native iOS `Pods`, local `build`, and SwiftPM `.build` directories.
--   **Web frameworks:** Expo, Angular, Next.js, and NestJS build/cache outputs.
+-   **Web frameworks:** Expo, Next.js, Nuxt, SvelteKit, Astro, Angular, NestJS, Vite, Turborepo, and Parcel build/cache outputs.
 -   **Java/Spring:** Maven/Gradle `target`, `build`, and `out` directories.
--   **Gradle:** Caches located at `~/.gradle/caches`.
+-   **Gradle & Android Caches:** `~/.gradle/caches`, `~/.gradle/daemon`, and `~/.android` build caches.
 -   **Maven:** Caches located at `~/.m2/repository`.
--   **Rust:** `target/` directories in Cargo projects.
--   **Go:** `build` and `dist` directories from Go projects.
+-   **Rust / Cargo:** `target/` directories plus `~/.cargo/registry` and `~/.cargo/git` caches.
+-   **Go:** `build` and `dist` directories plus `go-build` and `pkg/mod/cache`.
+-   **.NET:** `bin/` and `obj/` directories in `.csproj`/`.fsproj`/`.vbproj` projects.
 -   **C/C++:** `build`, `out`, and `cmake-build-*` directories.
--   **Python:** `__pycache__` directories, `.pyc` files, and virtual environments.
--   **PHP:** `vendor` directories (Composer).
+-   **Python:** `__pycache__`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, `.tox`, `.pyc`, virtual environments, plus pip, uv, and Poetry global caches.
+-   **PHP:** `vendor` directories (Composer) and Composer global cache.
 -   **Ruby:** `vendor` directories (Bundler).
 -   **Ruby on Rails:** `tmp/cache` and compiled public asset directories.
 -   **Browser Caches:** Chrome, Firefox, Safari, Edge, and Brave cache directories.
 
 ### System Caches (macOS)
 
--   **Xcode:** Derived data (`~/Library/Developer/Xcode/DerivedData`) and archives (`~/Library/Developer/Xcode/Archives`).
+-   **Xcode:** DerivedData, Archives, iOS/watchOS/tvOS DeviceSupport, CoreSimulator caches, and SwiftPM cache.
 -   **CocoaPods:** Caches at `~/Library/Caches/CocoaPods`.
 -   **User Caches:** General user cache files in `~/Library/Caches`.
 -   **System Logs:** Log files in `~/Library/Logs` and `/Library/Logs`.
