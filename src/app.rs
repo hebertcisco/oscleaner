@@ -16,7 +16,9 @@ use crate::cli::{
 use crate::context::ScanContext;
 use crate::disks::available_windows_disks;
 use crate::safe::{self, SafeConfig};
-use crate::scanner::{filter_findings, scan_categories, summarize_findings};
+use crate::scanner::{
+    filter_findings, scan_categories, scan_categories_quiet, summarize_findings,
+};
 use crate::types::{CategorySummary, CleanReport, Finding, OsKind};
 
 #[derive(Serialize)]
@@ -441,45 +443,4 @@ fn run_scan(
     };
     let duration = start.elapsed();
     Ok((findings, duration))
-}
-
-fn scan_categories_quiet(
-    categories: &[CleanupCategory],
-    ctx: &ScanContext,
-) -> Result<Vec<Finding>> {
-    use crate::fs_utils::calc_size;
-    use std::collections::HashSet;
-    use std::path::PathBuf;
-
-    let mut seen: HashSet<PathBuf> = HashSet::new();
-    let mut findings = Vec::new();
-
-    for cat in categories {
-        if !cat.platform.matches(ctx.os) {
-            continue;
-        }
-
-        let paths = (cat.detector)(ctx);
-        for path in paths {
-            if !path.exists() || !ctx.is_path_in_scope(&path) || !seen.insert(path.clone()) {
-                continue;
-            }
-
-            let is_dir = path.is_dir();
-            if let Ok(size) = calc_size(&path) {
-                if size > 0 {
-                    findings.push(Finding {
-                        category_id: cat.id,
-                        category_name: cat.name,
-                        category_description: cat.description,
-                        path,
-                        size,
-                        is_dir,
-                    });
-                }
-            }
-        }
-    }
-
-    Ok(findings)
 }
