@@ -16,9 +16,28 @@ const SKIPPABLE_DIRS: &[&str] = &[
     "target",
 ];
 
+const PROJECT_WALK_SKIPPABLE_DIRS: &[&str] = &[
+    "node_modules",
+    "Pods",
+    ".dart_tool",
+    ".pub-cache",
+    ".gradle",
+    ".cxx",
+    ".externalNativeBuild",
+    "DerivedData",
+    "__pycache__",
+    ".venv",
+    "venv",
+];
+
 pub fn is_skippable(entry: &DirEntry) -> bool {
     let name = entry.file_name().to_string_lossy();
     SKIPPABLE_DIRS.contains(&name.as_ref()) || is_google_drive_cloud_storage_path(entry.path())
+}
+
+pub fn is_project_walk_skippable(entry: &DirEntry) -> bool {
+    let name = entry.file_name().to_string_lossy();
+    is_skippable(entry) || PROJECT_WALK_SKIPPABLE_DIRS.contains(&name.as_ref())
 }
 
 fn is_google_drive_cloud_storage_path(path: &Path) -> bool {
@@ -55,6 +74,24 @@ pub fn walk_roots(roots: &[PathBuf], max_depth: usize) -> Vec<DirEntry> {
             .max_depth(max_depth)
             .into_iter()
             .filter_entry(|e| !is_skippable(e));
+
+        for entry in walker.filter_map(|e| e.ok()) {
+            entries.push(entry);
+        }
+    }
+    entries
+}
+
+pub fn walk_project_roots(roots: &[PathBuf], max_depth: usize) -> Vec<DirEntry> {
+    let mut entries = Vec::new();
+    for root in roots {
+        if !root.exists() {
+            continue;
+        }
+        let walker = WalkDir::new(root)
+            .max_depth(max_depth)
+            .into_iter()
+            .filter_entry(|e| !is_project_walk_skippable(e));
 
         for entry in walker.filter_map(|e| e.ok()) {
             entries.push(entry);
