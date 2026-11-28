@@ -227,6 +227,12 @@ pub fn detect_xcode_data(ctx: &ScanContext) -> Vec<PathBuf> {
     vec![
         ctx.home.join("Library/Developer/Xcode/DerivedData"),
         ctx.home.join("Library/Developer/Xcode/Archives"),
+        ctx.home.join("Library/Developer/Xcode/iOS DeviceSupport"),
+        ctx.home
+            .join("Library/Developer/Xcode/watchOS DeviceSupport"),
+        ctx.home.join("Library/Developer/Xcode/tvOS DeviceSupport"),
+        ctx.home.join("Library/Developer/CoreSimulator/Caches"),
+        ctx.home.join("Library/Caches/org.swift.swiftpm"),
     ]
     .into_iter()
     .filter(|p| p.exists())

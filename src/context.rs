@@ -122,7 +122,20 @@ impl ScanContext {
 
 fn build_search_roots(home: &Path, cwd: &Path) -> Vec<PathBuf> {
     let mut roots = vec![cwd.to_path_buf()];
-    let candidates = ["Projects", "projects", "code", "src", "dev"];
+    let candidates = [
+        "Projects",
+        "projects",
+        "code",
+        "src",
+        "dev",
+        "Developer",
+        "workspace",
+        "workspaces",
+        "repos",
+        "www",
+        "Sites",
+        "Documents",
+    ];
     for dir in candidates {
         let p = home.join(dir);
         if p.exists() {
